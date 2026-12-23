@@ -1,5 +1,6 @@
 
 import ReXoButton from "@/components/ReXo/ReXoButton";
+import ChristmasDecor from "@/components/ChristmasDecor";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -93,6 +94,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+  <ChristmasDecor />
   {children}
   <ReXoButton />
 </body>

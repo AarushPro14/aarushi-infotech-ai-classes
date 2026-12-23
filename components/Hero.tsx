@@ -213,7 +213,7 @@ export default function Hero() {
           className="mb-7 flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5 px-5 py-2.5 text-[10px] font-bold tracking-[0.3em] text-cyan-300 backdrop-blur-md sm:text-xs"
         >
           <Sparkles className="h-4 w-4" />
-          AI CLASSES
+          AI CLASSES · CHRISTMAS EDITION
         </motion.div>
 
         {/* =====================================================

@@ -1,0 +1,80 @@
+export const tallyCourses = [
+  {
+    title: "TallyPrime Foundations", level: "Beginner", category: "Core accounting",
+    description: "Get comfortable with the interface and set up a company for day-to-day accounting.",
+    lessons: ["Navigate the Gateway of Tally and shortcut keys", "Create companies and configure financial years", "Set up groups, ledgers and opening balances"],
+    practice: "Create a sample trading company and build its chart of accounts.",
+  },
+  {
+    title: "Accounting & Vouchers", level: "Beginner", category: "Core accounting",
+    description: "Record everyday transactions and understand how vouchers affect the books.",
+    lessons: ["Contra, payment and receipt vouchers", "Sales, purchase and journal entries", "Credit notes, debit notes and adjustments"],
+    practice: "Enter a week of sample transactions and review the resulting ledger balances.",
+  },
+  {
+    title: "GST in TallyPrime", level: "Intermediate", category: "Taxation",
+    description: "Learn how GST details flow through transactions and reporting in TallyPrime.",
+    lessons: ["Configure GST details and tax ledgers", "Explore HSN and SAC, tax rates and place of supply", "Review input tax credit and GST reports"],
+    practice: "Record sample local and interstate sales and review the GST summary.",
+  },
+  {
+    title: "Sales & Invoice Making", level: "Beginner", category: "Invoicing",
+    description: "Build clear invoices for goods and services and track amounts due.",
+    lessons: ["Create sales invoices with items or services", "Apply discounts, taxes and additional charges", "Configure invoice printing and track receivables"],
+    practice: "Prepare a sample sales invoice and check its outstanding balance.",
+  },
+  {
+    title: "Custom Invoice Formats", level: "Intermediate", category: "Invoicing",
+    description: "Explore invoice presentation options for different business requirements.",
+    lessons: ["Configure printed invoice details and company information", "Explore narration, references and bank details", "Identify layout needs that may require a custom add-on"],
+    practice: "Design a sample invoice layout specification and compare it with print settings.",
+  },
+  {
+    title: "Inventory Management", level: "Intermediate", category: "Inventory",
+    description: "Organize stock and follow item movement across purchases and sales.",
+    lessons: ["Create stock groups, items and units", "Work with godowns and stock transfers", "Review stock summaries and valuation methods"],
+    practice: "Set up two sample godowns and record a stock transfer and sale.",
+  },
+  {
+    title: "Purchase & Supplier Management", level: "Intermediate", category: "Core accounting",
+    description: "Manage purchase transactions and follow supplier balances.",
+    lessons: ["Create supplier ledgers and purchase orders", "Record purchases and purchase returns", "Track bills payable and supplier advances"],
+    practice: "Record a sample purchase, return and supplier payment.",
+  },
+  {
+    title: "Banking & Reconciliation", level: "Intermediate", category: "Banking",
+    description: "Match book entries with bank records and review outstanding transactions.",
+    lessons: ["Create bank ledgers and record transfers", "Explore bank reconciliation workflows", "Review cheque and payment references"],
+    practice: "Reconcile a sample bank statement against recorded payments and receipts.",
+  },
+  {
+    title: "Payroll & Salary", level: "Intermediate", category: "Payroll",
+    description: "Explore payroll masters, attendance and salary processing.",
+    lessons: ["Set up employee groups and pay heads", "Record attendance and salary details", "Review payroll vouchers and payslips"],
+    practice: "Prepare a sample monthly payroll and review a payslip.",
+  },
+  {
+    title: "TDS & Tax Accounting", level: "Advanced", category: "Taxation",
+    description: "Understand common tax deduction entries and reporting workflows.",
+    lessons: ["Review TDS concepts and relevant masters", "Record sample deductions and payments", "Inspect TDS reports and reconcile entries"],
+    practice: "Work through a sample professional-fee payment with a deduction.",
+  },
+  {
+    title: "Reports & Financial Analysis", level: "Intermediate", category: "Reporting",
+    description: "Read financial statements and use reports to review business performance.",
+    lessons: ["Read the trial balance and ledger reports", "Interpret profit and loss and balance sheet views", "Review receivables, payables and report exports"],
+    practice: "Prepare a short review of a sample company using its financial reports.",
+  },
+  {
+    title: "Custom ERP & Tally Integration", level: "Advanced", category: "ERP & customization",
+    description: "Plan how customized business workflows can connect with TallyPrime and other ERP tools.",
+    lessons: ["Map sales, purchasing and inventory requirements", "Explore TDL customization and add-on use cases", "Plan data exchange, field mapping and validation"],
+    practice: "Draft a workflow for a custom order-to-invoice process and identify required fields.",
+  },
+  {
+    title: "Advanced Business Workflows", level: "Advanced", category: "ERP & customization",
+    description: "Bring multiple accounting and inventory processes together in a business case.",
+    lessons: ["Explore cost centres and cost categories", "Work with budgets and multiple currencies", "Review job costing and order tracking concepts"],
+    practice: "Build a sample project cost report using cost centres and accounting entries.",
+  },
+] as const;

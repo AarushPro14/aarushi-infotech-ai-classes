@@ -26,12 +26,27 @@ function formatLine(line: string, index: number) {
   if (bullet || numbered) {
     return (
       <div key={index} className="flex gap-2">
-        <span className="shrink-0 font-bold text-[#00ddeb]">{numbered ? `${numbered[1]}.` : "•"}</span>
+        <span className="shrink-0 font-bold text-[#00ddeb]">{numbered ? `${numbered[1]}.` : "â€¢"}</span>
         <span>{formatted}</span>
       </div>
     );
   }
   return <p key={index}>{formatted}</p>;
+}
+
+function AssistantContent({ content }: { content: string }) {
+  const blocks = content.split(/```([^\n`]*)(?:\n|$)([\s\S]*?)(?:```|$)/g);
+  return (
+    <div className="space-y-1.5">
+      {blocks.map((block, index) => {
+        if (index % 3 === 1) return null;
+        if (index % 3 === 2) {
+          return <pre key={index} className="overflow-x-auto whitespace-pre rounded-lg bg-[#031b22] p-3 text-xs leading-5"><code>{block.replace(/\n$/, "")}</code></pre>;
+        }
+        return <div key={index} className="space-y-1.5">{block.split("\n").map(formatLine)}</div>;
+      })}
+    </div>
+  );
 }
 
 export default function ReXoMessage({ role, content }: ReXoMessageProps) {
@@ -56,7 +71,7 @@ export default function ReXoMessage({ role, content }: ReXoMessageProps) {
         )}
         {isUser
           ? <div className="whitespace-pre-wrap">{content}</div>
-          : <div className="space-y-1.5">{content.split("\n").map(formatLine)}</div>}
+          : <AssistantContent content={content} />}
       </div>
     </div>
   );

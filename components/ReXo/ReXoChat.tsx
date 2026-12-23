@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import ReXoMessage from "./ReXoMessage";
 import { rexoSuggestedMessages } from "@/data/rexoResponses";
-import { findReXoFaqAnswer } from "@/data/rexoFaq";
 
 type Message = { id: string; role: "user" | "assistant"; content: string };
 
@@ -54,30 +53,36 @@ export default function ReXoChat({ onClose }: ReXoChatProps) {
   const [thinking, setThinking] = useState(false);
   const [navigationOpen, setNavigationOpen] = useState(false);
   const endRef = useRef<HTMLDivElement>(null);
+  const activeRequest = useRef<AbortController | null>(null);
+  const [failedQuestion, setFailedQuestion] = useState("");
+  const [requestError, setRequestError] = useState("");
+  useEffect(() => () => activeRequest.current?.abort(), []);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: thinking ? "auto" : "smooth", block: "end" });
   }, [messages, thinking]);
 
-  async function sendMessage(text = input) {
+  async function sendMessage(text = input, retry = false) {
     const question = text.trim();
-    if (!question || thinking) return;
-    const history = messages.slice(1).map(({ role, content }) => ({ role, content }));
-    setMessages((previous) => [...previous, { id: `${Date.now()}-user`, role: "user", content: question }]);
+    if (!question || activeRequest.current) return;
+    const lastUserIndex = messages.findLastIndex((item) => item.role === "user");
+    const previousMessages = retry ? messages.slice(0, lastUserIndex) : messages;
+    if (retry) setMessages(messages.slice(0, lastUserIndex + 1));
+    const history = previousMessages.slice(1).map(({ role, content }) => ({ role, content }));
+    if (!retry) setMessages((previous) => [...previous, { id: `${Date.now()}-user`, role: "user", content: question }]);
+    setFailedQuestion("");
+    setRequestError("");
     setInput("");
     setNotice("");
     setShowGuides(false);
 
-    const faqAnswer = findReXoFaqAnswer(question);
-    if (faqAnswer) {
-      setMessages((previous) => [...previous, { id: `${Date.now()}-assistant`, role: "assistant", content: faqAnswer }]);
-      return;
-    }
-
+    const controller = new AbortController();
+    activeRequest.current = controller;
     setThinking(true);
     try {
       const response = await fetch("/api/rexo", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: question, history }),
       });
@@ -118,7 +123,7 @@ export default function ReXoChat({ onClose }: ReXoChatProps) {
           if (done) break;
         }
         if (buffer.trim()) appendEvent(buffer);
-        if (!answer.trim()) throw new Error("ReXo couldn’t prepare a clear answer. Please try again.");
+        if (!answer.trim()) throw new Error("Gemini returned no answer. Please try again.");
       } else {
         // Keep compatibility with an older deployment while the new route rolls out.
         const result: unknown = await response.json().catch(() => null);
@@ -133,10 +138,17 @@ export default function ReXoChat({ onClose }: ReXoChatProps) {
       }
 
     } catch (error) {
-      const message = error instanceof Error ? error.message : "ReXo couldn’t reach its AI service. Please try again.";
-      setMessages((previous) => [...previous, { id: `${Date.now()}-error`, role: "assistant", content: message }]);
+      if (controller.signal.aborted) return;
+      const message = error instanceof Error && (error.message.startsWith("Gemini ") || error.message.startsWith("ReXo’s AI connection"))
+        ? error.message
+        : "The reply was interrupted. Please try again.";
+      setRequestError(message);
+      setFailedQuestion(question);
     } finally {
-      setThinking(false);
+      if (activeRequest.current === controller) {
+        activeRequest.current = null;
+        setThinking(false);
+      }
     }
   }
 
@@ -169,6 +181,11 @@ export default function ReXoChat({ onClose }: ReXoChatProps) {
   }
 
   function startOver() {
+    activeRequest.current?.abort();
+    activeRequest.current = null;
+    setThinking(false);
+    setFailedQuestion("");
+    setRequestError("");
     setMessages([starterMessage]);
     setInput("");
     setShowGuides(true);
@@ -218,6 +235,10 @@ export default function ReXoChat({ onClose }: ReXoChatProps) {
       <main className="min-h-0 flex-1 overflow-y-auto bg-[#e7f8fc] px-4 py-4">
         <div className="space-y-3">
           {messages.map((message) => <ReXoMessage key={message.id} role={message.role} content={message.content} />)}
+          {requestError && <div role="status" className="rounded-xl border border-[#a8dbe3] bg-white p-3 text-sm text-[#174752]">
+            <p>{requestError}</p>
+            <button type="button" onClick={() => void sendMessage(failedQuestion, true)} className="mt-2 font-semibold text-[#087c8c] underline">Retry reply</button>
+          </div>}
           {thinking && <div className="mr-auto flex w-fit max-w-[88%] items-center gap-2 rounded-2xl border border-[#00ddeb]/40 bg-[#062a34] px-4 py-3 text-xs font-medium text-[#9cf8ff]"><LoaderCircle size={15} className="animate-spin text-[#00f0ff]" /> ReXo is thinking…</div>}
         </div>
 
@@ -278,8 +299,16 @@ export default function ReXoChat({ onClose }: ReXoChatProps) {
                   title: "Homepage sections",
                   items: [
                     { label: "AI Classes section", path: "/#ai-classes", icon: GraduationCap },
+                    { label: "Tally Classes section", path: "/#tally-classes", icon: BookOpen },
                     { label: "Features", path: "/#features", icon: Sparkles },
                     { label: "Our Services & Data Experience", path: "/#data-experience", icon: BookOpen },
+                  ],
+                },
+                {
+                  title: "Tally classes",
+                  items: [
+                    { label: "Tally Classes Catalogue", path: "/tally-classes", icon: GraduationCap },
+                    { label: "Tally Learning Path", path: "/tally-classes#courses", icon: BookOpen },
                   ],
                 },
                 {

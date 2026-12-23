@@ -277,6 +277,10 @@ export default function HomePage() {
               AI Classes
             </Link>
 
+            <Link href="/tally-classes" className="text-sm font-medium text-slate-300 transition hover:text-cyan-300">
+              Tally Classes
+            </Link>
+
             <Link
               href="/about"
               className="text-sm font-medium text-slate-300 transition hover:text-cyan-300"
@@ -322,6 +326,7 @@ export default function HomePage() {
               {[
                 { label: "Home", href: "/" },
                 { label: "AI Classes", href: "/classes" },
+                { label: "Tally Classes", href: "/tally-classes" },
                 { label: "About", href: "/about" },
                 { label: "Send Query", href: "/send-query" },
                 { label: "Book a Class", href: "/booking" },
@@ -1141,6 +1146,33 @@ export default function HomePage() {
                   </motion.div>
                 );
               })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tally-classes" className="relative overflow-hidden border-y border-white/10 bg-[#020617] px-5 py-24 text-white md:px-8 md:py-32">
+        <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
+        <div className="relative mx-auto max-w-7xl">
+          <SectionLabel icon={FileText}>TALLY LEARNING</SectionLabel>
+          <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+            <div>
+              <h2 className="text-4xl font-black tracking-tight md:text-6xl">TALLY <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">CLASSES</span></h2>
+              <p className="mt-5 max-w-xl text-base leading-8 text-slate-300">Learn TallyPrime through practical lessons in accounting, GST, invoicing, inventory and payroll. Explore custom ERP workflows and build skills for everyday business operations.</p>
+              <Link href="/tally-classes" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 font-black text-slate-950 transition hover:bg-cyan-300">Explore Tally Classes <ArrowRight size={18} /></Link>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {[
+                ["TallyPrime Learning", "Company setup and vouchers"],
+                ["Invoice Making", "Sales and custom formats"],
+                ["GST & Accounting", "Tax entries and reports"],
+                ["Custom ERP", "Business workflows and integration"],
+              ].map(([title, description]) => (
+                <Link key={title} href="/tally-classes#courses" className="rounded-2xl border border-cyan-400/15 bg-white/[0.035] p-5 transition hover:border-cyan-400/40 hover:bg-cyan-400/5">
+                  <h3 className="font-black text-slate-100">{title}</h3>
+                  <p className="mt-2 text-sm text-slate-400">{description}</p>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
