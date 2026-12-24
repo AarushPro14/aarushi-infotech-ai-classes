@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://aarushiinfotechaiclasses.vercel.app";
+const siteUrl = "https://aarushiinfotechaiclasses.in";
 
 const publicRoutes = [
   "/",

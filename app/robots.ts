@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://aarushiinfotechaiclasses.vercel.app/sitemap.xml",
+    sitemap: "https://aarushiinfotechaiclasses.in/sitemap.xml",
   };
 }

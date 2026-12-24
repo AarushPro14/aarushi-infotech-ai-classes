@@ -5,7 +5,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aarushiinfotechaiclasses.vercel.app/"),
+  metadataBase: new URL("https://aarushiinfotechaiclasses.in/"),
 
   title: {
     default: "AI Classes | Aarushi Infotech",
